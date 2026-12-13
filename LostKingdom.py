@@ -226,6 +226,7 @@ def turno_enemigo(personaje, enemigo):
     print("Tu vida restante es:", personaje["Vida"])
 
 
+
 def combate(personaje, enemigo):
 
     print()
@@ -244,7 +245,8 @@ def combate(personaje, enemigo):
         print()
         print("1. Ataque normal")
         print("2. Usar habilidad")
-        print("3. Huir")
+        print("3. Usar poción")
+        print("4. Huir")
 
         try:
             opcion = int(input("Selecciona una acción: "))
@@ -268,8 +270,14 @@ def combate(personaje, enemigo):
                     continue
 
             elif opcion == 3:
+                pocion_usada = usar_pocion(personaje)
+
+                if not pocion_usada:
+                    continue
+
+            elif opcion == 4:
                 print("Has huido del combate.")
-                return
+                return False
 
             else:
                 print("Opción inválida.")
@@ -283,19 +291,24 @@ def combate(personaje, enemigo):
 
     if personaje["Vida"] <= 0:
         print("Has sido derrotado...")
+        return False
 
     elif enemigo["vida"] <= 0:
         print()
         print("¡Has derrotado a", enemigo["nombre"], "!")
-        ganar_experiencia(personaje, cantidad)
+        ganar_experiencia(personaje, enemigo["experiencia"])
         print("Experiencia obtenida:", enemigo["experiencia"])
         print("Experiencia total:", personaje["Experiencia"])
+        return True
+
 
 def evento_combate(personaje, tipo_enemigo):
     enemigo = crear_enemigo(tipo_enemigo)
 
     if enemigo is not None:
         combate(personaje, enemigo)
+
+    return False
 
 def menu_partida(personaje):
 
