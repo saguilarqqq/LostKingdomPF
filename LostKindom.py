@@ -1,4 +1,7 @@
 # Lost kingdom
+#importar mapas
+from mapas import mapa, explorar
+
 # Creación de personaje
 def crear_personaje():
     print("=" * 40)
@@ -88,6 +91,7 @@ def crear_personaje():
 
     return personaje
 
+#Funciones de la partida
 def usar_habilidad(personaje):
     
     habilidad = personaje["Habilidad"]
@@ -118,13 +122,71 @@ def recuperar_mana(personaje, cantidad):
 
 def menu_partida(personaje):
 
+    jugador_mapa = {
+    "fila": 1,
+    "columna": 1
+    }
+
+
+    while True:
+        print()
+        print("=" * 40)
+        print("          MENÚ DE AVENTURA")
+        print("=" * 40)
+        print("1. Ver atributos")
+        print("2. Usar habilidad")
+        print("3. Recuperar vida")
+        print("4. Recuperar maná")
+        print("5. Explorar mapa")
+        print("6. Salir de la partida")
+
+        try:
+            opcion = int(input("Selecciona una opción: "))
+
+            if opcion == 1:
+                print("\n=== ATRIBUTOS ===")
+                print("Nombre:", personaje["Nombre"])
+                print("Clase:", personaje["Clase"])
+                print("Vida:", personaje["Vida"], "/", personaje["Vida máxima"])
+                print("Ataque:", personaje["Ataque"])
+                print("Maná:", personaje["Mana"], "/", personaje["Mana máximo"])
+                print("Nivel:", personaje["Nivel"])
+                print("Experiencia:", personaje["Experiencia"])
+                print("Habilidad:", personaje["Habilidad"])
+
+            elif opcion == 2:
+                usar_habilidad(personaje)
+
+            elif opcion == 3:
+                recuperar_vida(personaje, 30)
+                print("Has recuperado 30 puntos de vida.")
+                print("Vida actual:", personaje["Vida"])
+
+            elif opcion == 4:
+                recuperar_mana(personaje, 20)
+                print("Has recuperado 20 puntos de maná.")
+                print("Maná actual:", personaje["Mana"])
+
+            elif opcion == 5:
+                explorar(mapa, jugador_mapa)
+
+            elif opcion == 6:
+                print("Saliendo de la aventura...")
+                break
+
+            else:
+                print("Opción inválida.")
+
+        except ValueError:
+            print("Debes ingresar un número válido.")
+
 def iniciar_partida(personaje):
     print("Bienvenido a la aventura,", personaje["Nombre"])
     print("Tu clase es:", personaje["Clase"])
     print()
     print("Tu aventura está por comenzar")
 
-    usar_habilidad(personaje)
+    menu_partida(personaje)
 
 # Menú
 def menu():
