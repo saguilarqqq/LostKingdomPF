@@ -1,6 +1,8 @@
 # Lost kingdom
 #importar mapas
 from mapas import obtener_mapa, explorar
+#importar inventario
+from inventario import mostrar_inventario, guardar_partida, cargar_partida
 
 # Creación de personaje
 def crear_personaje():
@@ -138,7 +140,9 @@ def menu_partida(personaje):
         print("3. Recuperar vida")
         print("4. Recuperar maná")
         print("5. Explorar mapa")
-        print("6. Salir de la partida")
+        print("6. Ver inventario")
+        print("7. Guardar partida")
+        print("8. Salir de la partida")
 
         try:
             opcion = int(input("Selecciona una opción: "))
@@ -185,6 +189,13 @@ def menu_partida(personaje):
                     print("Debes  ingresar un número válido.")
 
             elif opcion == 6:
+                mostrar_inventario(personaje)
+
+            elif opcion == 7:
+                guardar_partida(personaje)
+                print("¡Partida guardada!")
+
+            elif opcion == 8:
                 print("Saliendo de la aventura...")
                 break
 
@@ -221,7 +232,9 @@ def menu():
                 iniciar_partida(personaje)
                 
             elif opcion == 2:
-                print("Cargando partida...")
+                personaje = cargar_partida()
+                if personaje is not None:
+                    iniciar_partida(personaje)
                 
             elif opcion == 3:
                 print("Gracias por jugar LOST KINGDOM")
