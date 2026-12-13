@@ -308,8 +308,19 @@ def combate(personaje, enemigo):
 
             elif opcion == 4:
 
-                print("Has huido del combate.")
-                return False
+                confirmar = input("¿Estás seguro de que quieres huir? (s/n): ").lower()
+
+                if confirmar == "s":
+                    print("Has huido del combate.")
+                    return False
+
+                elif confirmar == "n":
+                    print("¡Continúa el combate!")
+                    continue
+
+                else:
+                    print("Respuesta no válida.")
+                    continue
 
             else:
 
@@ -352,6 +363,7 @@ def evento_combate(personaje, tipo_enemigo):
 
 
 # Menú de aventura
+
 def menu_partida(personaje):
 
     jugador_mapa = {
@@ -365,13 +377,11 @@ def menu_partida(personaje):
         print("=" * 40)
         print("          MENÚ DE AVENTURA")
         print("=" * 40)
-
         print("1. Ver atributos")
-        print("2. Usar habilidad")
-        print("3. Explorar mapa")
-        print("4. Ver inventario")
-        print("5. Guardar partida")
-        print("6. Salir de la partida")
+        print("2. Explorar mapa")
+        print("3. Ver inventario")
+        print("4. Guardar partida")
+        print("5. Salir de la partida")
 
         try:
             opcion = int(input("Selecciona una opción: "))
@@ -389,10 +399,6 @@ def menu_partida(personaje):
                 print("Habilidad:", personaje["Habilidad"])
 
             elif opcion == 2:
-
-                usar_habilidad(personaje)
-
-            elif opcion == 3:
 
                 print("\nSelecciona un mapa:")
                 print("1. Mapa 1 (5X5)")
@@ -423,16 +429,16 @@ def menu_partida(personaje):
                 except ValueError:
                     print("Debes ingresar un número válido.")
 
-            elif opcion == 4:
+            elif opcion == 3:
 
                 mostrar_inventario(personaje)
 
-            elif opcion == 5:
+            elif opcion == 4:
 
                 guardar_partida(personaje)
                 print("¡Partida guardada!")
 
-            elif opcion == 6:
+            elif opcion == 5:
 
                 print("Saliendo de la aventura...")
                 break
@@ -443,7 +449,6 @@ def menu_partida(personaje):
 
         except ValueError:
             print("Debes ingresar un número válido.")
-
 
 # Inicio de partida
 def iniciar_partida(personaje):
