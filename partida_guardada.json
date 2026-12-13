@@ -1,16 +1,14 @@
 {
     "Nombre": "ola",
-    "Clase": "Mago",
-    "Vida": 100,
-    "Vida máxima": 100,
-    "Ataque": 30,
-    "Mana": 90,
-    "Mana máximo": 115,
-    "Nivel": 2,
-    "Experiencia": 80,
-    "Habilidad": "Bola de fuego",
-    "coste_habilidad": 25,
-    "Inventario": [
-        "Poción de vida"
-    ]
+    "Clase": "Guerrero",
+    "Vida": 130,
+    "Vida máxima": 150,
+    "Ataque": 25,
+    "Mana": 20,
+    "Mana máximo": 30,
+    "Nivel": 1,
+    "Experiencia": 25,
+    "Habilidad": "Golpe poderoso",
+    "coste_habilidad": 10,
+    "Inventario": []
 }

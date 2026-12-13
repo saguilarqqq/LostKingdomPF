@@ -179,6 +179,27 @@ def usar_pocion(personaje):
 
     return True
 
+def usar_pocion_mana(personaje):
+
+    inventario = personaje["Inventario"]
+
+    if "Poción de maná" not in inventario:
+        print("No tienes pociones de maná.")
+        return False
+
+    if personaje["Mana"] >= personaje["Mana máximo"]:
+        print("¡Ya tienes el maná al máximo!")
+        return False
+
+    inventario.remove("Poción de maná")
+
+    recuperar_mana(personaje, 30)
+
+    print("¡Has utilizado una poción de maná!")
+    print("Recuperaste 30 puntos de maná.")
+    print("Maná actual:", personaje["Mana"])
+
+    return True
 
 def recuperar_mana(personaje, cantidad):
 
