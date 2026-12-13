@@ -141,6 +141,7 @@ def usar_habilidad(personaje):
         personaje["Mana"] -= coste
         print("Habilidad usada correctamente!")
         print("Mana restante:", personaje["Mana"])
+        ganar_experiencia(personaje, 50)
     
     else:
         print("Mana insuficiente!")
@@ -156,6 +157,24 @@ def recuperar_mana(personaje, cantidad):
 
     if personaje["Mana"] > personaje["Mana máximo"]:
         personaje["Mana"] = personaje["Mana máximo"]
+
+def ganar_experiencia(personaje, cantidad):
+    personaje["Experiencia"] += cantidad
+    print(f"Ganaste {cantidad} puntos de experiencia c:. (EXP actual: {personaje['Experiencia']}/100)")
+
+    while personaje["Experiencia"] >= 100:
+        personaje["Experiencia"] -= 100
+        personaje["Nivel"] += 1
+        personaje["Vida máxima"] += 10
+        personaje["Vida"] = personaje["Vida máxima"]
+        personaje["Ataque"] += 15
+        personaje["Mana máximo"] += 15
+        personaje["Mana"] = personaje["Mana máximo"]
+        print("UFF, ¡subiste de nivel, un paso más hacia la salida! Creo.")
+        print(
+            f"Nivel {personaje['Nivel']} | Vida máx: {personaje['Vida máxima']} | "
+            f"Ataque: {personaje['Ataque']} | Maná máx: {personaje['Mana máximo']}"
+        )
 
 def atacar_enemigo(personaje, enemigo):
     daño = personaje["Ataque"]
