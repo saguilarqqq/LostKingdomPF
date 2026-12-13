@@ -1,5 +1,4 @@
-def mover_jugador(mapa, jugador):
-    movimiento = input("Mover (W/A/S/D): ").lower()
+def mover_jugador(mapa, jugador, movimiento):
 
     nueva_fila = jugador["fila"]
     nueva_columna = jugador["columna"]
@@ -37,6 +36,19 @@ def mostrar_mapa(mapa, jugador):
                 print(mapa[i][j], end=" ")
         print ()
 
+def explorar(mapa, jugador):
+
+    while True:
+        mostrar_mapa(mapa, jugador)
+        movimiento = input("Mover (W/A/S/D) o Q para salir): ").lower()
+        if movimiento == "q":
+                    print("Saliste de la partida, vuelve pronto.")
+                    break
+        mover_jugador(mapa, jugador, movimiento)
+        
+
+    
+
 mapa = [
     ["#", "#", "#", "#", "#"],
     ["#", ".", ".", ".", "#"],
@@ -52,10 +64,6 @@ jugador = {
     "columna": 1
 }
 
-print("Antes:", jugador)
-mostrar_mapa (mapa, jugador)
-mover_jugador(mapa, jugador)
-print("Después:", jugador)
-mostrar_mapa (mapa, jugador)
+explorar(mapa, jugador)
 
     
