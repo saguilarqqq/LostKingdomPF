@@ -15,7 +15,7 @@ def cargar_partida(archivo="partida_guardada.json"):
 def mostrar_inventario(personaje):
     inventario = personaje.get("Inventario", [])
     if not inventario:
-        print("Que noob, el inventario está vacio")
+        print("Que noob, el inventario está vacio") 
         return
     print("\n---Inventario---")
     for i, item in enumerate(inventario, start=1):

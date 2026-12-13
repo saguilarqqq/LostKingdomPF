@@ -152,6 +152,28 @@ def recuperar_vida(personaje, cantidad):
     if personaje["Vida"] > personaje["Vida máxima"]:
         personaje["Vida"] = personaje["Vida máxima"]
 
+def usar_pocion(personaje):
+
+    inventario = personaje["Inventario"]
+
+    if "Poción de vida" not in inventario:
+        print("No tienes pociones de vida.")
+        return False
+
+    if personaje["Vida"] >= personaje["Vida máxima"]:
+        print("¡Ya tienes la vida al máximo!")
+        return False
+
+    inventario.remove("Poción de vida")
+
+    recuperar_vida(personaje, 30)
+
+    print("¡Has utilizado una poción de vida!")
+    print("Recuperaste 30 puntos de vida.")
+    print("Vida actual:", personaje["Vida"])
+
+    return True
+
 def recuperar_mana(personaje, cantidad):
     personaje["Mana"] += cantidad
 
@@ -181,7 +203,7 @@ def atacar_enemigo(personaje, enemigo):
 
     enemigo["vida"] -= daño
 
-    if enemigo["vida"] < daño:
+    if enemigo["vida"] < 0:
         enemigo["vida"] = 0
 
     print()
@@ -195,7 +217,7 @@ def turno_enemigo(personaje, enemigo):
 
     personaje["Vida"] -= daño
 
-    if personaje["Vida"] < daño:
+    if personaje["Vida"] < 0:
         personaje["Vida"] = 0
 
     print()
@@ -265,7 +287,7 @@ def combate(personaje, enemigo):
     elif enemigo["vida"] <= 0:
         print()
         print("¡Has derrotado a", enemigo["nombre"], "!")
-        personaje["Experiencia"] += enemigo["experiencia"]
+        ganar_experiencia(personaje, cantidad)
         print("Experiencia obtenida:", enemigo["experiencia"])
         print("Experiencia total:", personaje["Experiencia"])
 
@@ -337,7 +359,7 @@ def menu_partida(personaje):
                                 mapa_actual[jugador_mapa["fila"]][jugador_mapa["columna"]] == "#":
                             jugador_mapa["fila"] = 1
                             jugador_mapa["columna"] = 1
-                        explorar(mapa_actual, jugador_mapa, personaje)
+                        explorar(mapa_actual, jugador_mapa, personaje, evento_combate)
                 except ValueError:
                     print("Debes  ingresar un número válido.")
 
