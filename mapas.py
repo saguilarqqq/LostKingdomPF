@@ -15,7 +15,7 @@ def mover_jugador(mapa, jugador, movimiento):
         print("Movimiento no válido")
         return
 
-    #Configuración para que no se salga del mapa 5x5
+    #Configuración para que no se salga del mapa
     if not (0 <= nueva_fila < len(mapa) and
             0 <= nueva_columna < len(mapa[nueva_fila])):
         print("No puedes salir del mapa.")
@@ -46,24 +46,44 @@ def explorar(mapa, jugador):
                     break
         mover_jugador(mapa, jugador, movimiento)
         
-
+def obtener_mapa(numero):
+    if numero == 1:
+         return mapa_1
+    elif numero == 2:
+         return mapa_2
+    else:
+         print("El número de mapa no existe")
+         return None
     
 
-mapa = [
+mapa_1 = [
     ["#", "#", "#", "#", "#"],
     ["#", ".", ".", ".", "#"],
     ["#", ".", "#", ".", "#"],
     ["#", ".", ".", ".", "#"],
     ["#", "#", "#", "#", "#"]
 ]
-#print (mapa[1][1])
+
+mapa_2 = [
+    ["#", "#", "#", "#", "#", "#", "#", "#"],
+    ["#", ".", ".", ".", ".", "#", "#", "#"],
+    ["#", "#", ".", "#", ".", ".", "#", "#"],
+    ["#", "#", ".", "#", "#", "#", ".", "#"],
+    ["#", "#", ".", ".", ".", "#", ".", "#"],
+    ["#", "#", "#", "#", ".", ".", ".", "#"],
+    ["#", ".", ".", ".", ".", "#", "#", "#"],
+    ["#", "#", "#", "#", "#", "#", "#", "#"]
+]
 
 #Posición del jugador
 jugador = {
     "fila": 1,
     "columna": 1
 }
+mapa_actual = obtener_mapa(2)
+if mapa_actual is None:
+     print("No se pudo cargar el mapa")
+explorar(mapa_actual, jugador)
 
-explorar(mapa, jugador)
 
     
