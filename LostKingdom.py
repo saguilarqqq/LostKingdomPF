@@ -1,6 +1,6 @@
 # Lost kingdom
 #importar mapas
-from mapas import obtener_mapa, explorar
+from mapas import mapa, explorar
 
 # Creación de personaje
 def crear_personaje():
@@ -91,6 +91,39 @@ def crear_personaje():
 
     return personaje
 
+def crear_enemigo(tipo):
+    if tipo == 1:
+        enemigo = {
+    "nombre": "Goblin",
+    "vida": 80,
+    "vida máxima": 80,
+    "ataque": 10,
+    "experiencia": 30
+    }
+
+    elif tipo == 2:
+        enemigo = {
+    "nombre": "esqueleto",
+    "vida": 100,
+    "vida máxima": 100,
+    "ataque": 15,
+    "experiencia": 45
+    }
+
+    elif tipo == 3:
+        enemigo = {
+    "nombre": "lobo",
+    "vida": 60,
+    "vida máxima": 60,
+    "ataque": 20,
+    "experiencia": 25
+    }
+
+    else:
+        print("Tipo de enemigo no válido.")
+
+    return enemigo
+
 #Funciones de la partida
 def usar_habilidad(personaje):
     
@@ -119,6 +152,99 @@ def recuperar_mana(personaje, cantidad):
 
     if personaje["Mana"] > personaje["Mana máximo"]:
         personaje["Mana"] = personaje["Mana máximo"]
+
+def atacar_enemigo(personaje, enemigo):
+    daño = personaje["Ataque"]
+
+    enemigo["vida"] -= daño
+
+    if enemigo["vida"] <= daño:
+        enemigo["vida"] = 0
+
+    print()
+    print(personaje["Nombre"], "atacó a", enemigo["nombre"])
+    print("Daño causado:", daño)
+    print("Vida restante del enemigo:", enemigo["vida"])
+
+
+def turno_enemigo(personaje, enemigo):
+    daño = enemigo["ataque"]
+
+    personaje["Vida"] -= daño
+
+    if personaje["Vida"] <= daño:
+        personaje["Vida"] = 0
+
+    print()
+    print(enemigo["nombre"], "atacó a", personaje["Nombre"])
+    print("Daño causado:", daño)
+    print("Tu vida restante es:", personaje["Vida"])
+
+
+def combate(personaje, enemigo):
+
+    print()
+    print("=" * 40)
+    print("          ¡COMIENZA EL COMBATE!")
+    print("=" * 40)
+
+    print(personaje["Nombre"], "vs", enemigo["nombre"])
+
+    while personaje["Vida"] > 0 and enemigo["vida"] > 0:
+
+        print()
+        print("Tu vida:", personaje["Vida"])
+        print("Vida del enemigo:", enemigo["vida"])
+
+        print()
+        print("1. Ataque normal")
+        print("2. Usar habilidad")
+        print("3. Huir")
+
+        try:
+            opcion = int(input("Selecciona una acción: "))
+
+            if opcion == 1:
+                atacar_enemigo(personaje, enemigo)
+
+            elif opcion == 2:
+                mana_anterior = personaje["Mana"]
+                usar_habilidad(personaje)
+
+                if personaje["Mana"] < mana_anterior:
+                    enemigo["vida"] -= personaje["Ataque"] * 2
+
+                    if enemigo["vida"] < 0:
+                        enemigo["vida"] = 0
+
+                    print("¡Tu habilidad causó daño!")
+                    print("Vida del enemigo:", enemigo["vida"])
+                else:
+                    continue
+
+            elif opcion == 3:
+                print("Has huido del combate.")
+                return
+
+            else:
+                print("Opción inválida.")
+                continue
+
+            if enemigo["vida"] > 0:
+                turno_enemigo(personaje, enemigo)
+
+        except ValueError:
+            print("Debes ingresar un número válido.")
+
+    if personaje["Vida"] <= 0:
+        print("Has sido derrotado...")
+
+    elif enemigo["vida"] <= 0:
+        print()
+        print("¡Has derrotado a", enemigo["nombre"], "!")
+        personaje["Experiencia"] += enemigo["experiencia"]
+        print("Experiencia obtenida:", enemigo["experiencia"])
+        print("Experiencia total:", personaje["Experiencia"])
 
 def menu_partida(personaje):
 
