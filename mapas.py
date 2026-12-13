@@ -1,4 +1,6 @@
-def mover_jugador(mapa, jugador, movimiento):
+from inventario import agregar_item
+
+def mover_jugador(mapa, jugador, movimiento, personaje=None):
 
     nueva_fila = jugador["fila"]
     nueva_columna = jugador["columna"]
@@ -27,6 +29,13 @@ def mover_jugador(mapa, jugador, movimiento):
         jugador["fila"] = nueva_fila
         jugador["columna"] = nueva_columna
 
+        if mapa[nueva_fila][nueva_columna] == "T":
+             tesoro = "Poción de vida"
+             print(f"¡UYYYY, encontraste un tesoro! Obtuviste: {tesoro}")
+             if personaje is not None:
+                  agregar_item(personaje, tesoro)
+             mapa[nueva_fila][nueva_columna] = "."
+
 def mostrar_mapa(mapa, jugador):
     for i in range(len(mapa)):
         for j in range(len(mapa[i])):
@@ -36,7 +45,7 @@ def mostrar_mapa(mapa, jugador):
                 print(mapa[i][j], end=" ")
         print ()
 
-def explorar(mapa, jugador):
+def explorar(mapa, jugador, personaje=None):
 
     while True:
         mostrar_mapa(mapa, jugador)
@@ -44,7 +53,7 @@ def explorar(mapa, jugador):
         if movimiento == "q":
                     print("Saliste de la partida, vuelve pronto.")
                     break
-        mover_jugador(mapa, jugador, movimiento)
+        mover_jugador(mapa, jugador, movimiento, personaje)
         
 def obtener_mapa(numero):
     if numero == 1:
@@ -60,7 +69,7 @@ mapa_1 = [
     ["#", "#", "#", "#", "#"],
     ["#", ".", ".", ".", "#"],
     ["#", ".", "#", ".", "#"],
-    ["#", ".", ".", ".", "#"],
+    ["#", ".", ".", "T", "#"],
     ["#", "#", "#", "#", "#"]
 ]
 
@@ -71,7 +80,7 @@ mapa_2 = [
     ["#", "#", ".", "#", "#", "#", ".", "#"],
     ["#", "#", ".", ".", ".", "#", ".", "#"],
     ["#", "#", "#", "#", ".", ".", ".", "#"],
-    ["#", ".", ".", ".", ".", "#", "#", "#"],
+    ["#", "T", ".", ".", ".", "#", "#", "#"],
     ["#", "#", "#", "#", "#", "#", "#", "#"]
 ]
 

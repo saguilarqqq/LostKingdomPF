@@ -318,7 +318,7 @@ def menu_partida(personaje):
                                 mapa_actual[jugador_mapa["fila"]][jugador_mapa["columna"]] == "#":
                             jugador_mapa["fila"] = 1
                             jugador_mapa["columna"] = 1
-                        explorar(mapa_actual, jugador_mapa)
+                        explorar(mapa_actual, jugador_mapa, personaje)
                 except ValueError:
                     print("Debes  ingresar un número válido.")
 
