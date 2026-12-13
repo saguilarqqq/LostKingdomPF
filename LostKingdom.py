@@ -1,7 +1,10 @@
+
 # Lost kingdom
-#importar mapas
+
+# Importar mapas
 from mapas import obtener_mapa, explorar
-#importar inventario
+
+# Importar inventario
 from inventario import mostrar_inventario, guardar_partida, cargar_partida
 
 
@@ -13,27 +16,26 @@ def crear_personaje():
 
     nombre = input("Ingresa el nombre de tu personaje: ")
     print()
-    print(f"Bienvenido a Lost Kingdom,", nombre,"!")
+    print(f"Bienvenido a Lost Kingdom, {nombre}!")
 
     while True:
-        print("Selecciona una clase: ")
+        print("Selecciona una clase:")
         print()
         print("1. Guerrero")
         print("2. Mago")
         print("3. Arquero")
 
         try:
-            clase = int(input())       
-            if clase == 1:
-                print("Has seleccionado guerrero")
+            clase = int(input())
 
+            if clase == 1:
+                print("Has seleccionado Guerrero")
                 nombre_clase = "Guerrero"
                 habilidad = "Golpe poderoso"
                 coste_habilidad = 10
                 vida = 150
-                ataque = 25 
+                ataque = 25
                 mana = 30
-
                 break
 
             elif clase == 2:
@@ -41,30 +43,26 @@ def crear_personaje():
                 nombre_clase = "Mago"
                 habilidad = "Bola de fuego"
                 coste_habilidad = 25
-                vida = 90 
+                vida = 90
                 ataque = 15
                 mana = 100
-
                 break
 
             elif clase == 3:
                 print("Has seleccionado Arquero")
-
                 nombre_clase = "Arquero"
                 habilidad = "Flecha precisa"
                 coste_habilidad = 15
                 vida = 110
                 ataque = 20
                 mana = 60
-
                 break
 
             else:
-                print("Clase inválida, intente de nuevo")
+                print("Clase inválida, intente de nuevo.")
 
         except ValueError:
-            print("Debes ingresar un número válido")
-
+            print("Debes ingresar un número válido.")
 
     personaje = {
         "Nombre": nombre,
@@ -82,45 +80,48 @@ def crear_personaje():
     }
 
     print()
-    print("===ATRIBUTOS DEL PERSONAJE===")
+    print("=== ATRIBUTOS DEL PERSONAJE ===")
     print("Nombre:", personaje["Nombre"])
     print("Clase:", personaje["Clase"])
     print("Habilidad:", personaje["Habilidad"])
     print("Vida:", personaje["Vida"])
     print("Ataque:", personaje["Ataque"])
-    print("Mana:", personaje["Mana"])
+    print("Maná:", personaje["Mana"])
     print("Nivel:", personaje["Nivel"])
     print("Inventario:", personaje["Inventario"])
 
     return personaje
 
+
+# Creación de enemigos
 def crear_enemigo(tipo):
+
     if tipo == 1:
         enemigo = {
-    "nombre": "Goblin",
-    "vida": 80,
-    "vida máxima": 80,
-    "ataque": 10,
-    "experiencia": 30
-    }
+            "nombre": "Goblin",
+            "vida": 80,
+            "vida máxima": 80,
+            "ataque": 10,
+            "experiencia": 30
+        }
 
     elif tipo == 2:
         enemigo = {
-    "nombre": "esqueleto",
-    "vida": 100,
-    "vida máxima": 100,
-    "ataque": 15,
-    "experiencia": 45
-    }
+            "nombre": "Esqueleto",
+            "vida": 100,
+            "vida máxima": 100,
+            "ataque": 15,
+            "experiencia": 45
+        }
 
     elif tipo == 3:
         enemigo = {
-    "nombre": "lobo",
-    "vida": 60,
-    "vida máxima": 60,
-    "ataque": 20,
-    "experiencia": 25
-    }
+            "nombre": "Lobo",
+            "vida": 60,
+            "vida máxima": 60,
+            "ataque": 20,
+            "experiencia": 25
+        }
 
     else:
         print("Tipo de enemigo no válido.")
@@ -128,9 +129,11 @@ def crear_enemigo(tipo):
 
     return enemigo
 
-#Funciones de la partida
+
+# Funciones de la partida
+
 def usar_habilidad(personaje):
-    
+
     habilidad = personaje["Habilidad"]
     mana = personaje["Mana"]
     coste = personaje["coste_habilidad"]
@@ -139,18 +142,20 @@ def usar_habilidad(personaje):
 
     if mana >= coste:
         personaje["Mana"] -= coste
-        print("Habilidad usada correctamente!")
-        print("Mana restante:", personaje["Mana"])
-        ganar_experiencia(personaje, 50)
-    
+        print("¡Habilidad usada correctamente!")
+        print("Maná restante:", personaje["Mana"])
+
     else:
-        print("Mana insuficiente!")
+        print("¡Maná insuficiente!")
+
 
 def recuperar_vida(personaje, cantidad):
+
     personaje["Vida"] += cantidad
 
     if personaje["Vida"] > personaje["Vida máxima"]:
         personaje["Vida"] = personaje["Vida máxima"]
+
 
 def usar_pocion(personaje):
 
@@ -174,31 +179,50 @@ def usar_pocion(personaje):
 
     return True
 
+
 def recuperar_mana(personaje, cantidad):
+
     personaje["Mana"] += cantidad
 
     if personaje["Mana"] > personaje["Mana máximo"]:
         personaje["Mana"] = personaje["Mana máximo"]
 
+
 def ganar_experiencia(personaje, cantidad):
+
     personaje["Experiencia"] += cantidad
-    print(f"Ganaste {cantidad} puntos de experiencia c:. (EXP actual: {personaje['Experiencia']}/100)")
+
+    print(
+        f"Ganaste {cantidad} puntos de experiencia. "
+        f"(EXP actual: {personaje['Experiencia']}/100)"
+    )
 
     while personaje["Experiencia"] >= 100:
+
         personaje["Experiencia"] -= 100
         personaje["Nivel"] += 1
+
         personaje["Vida máxima"] += 10
-        personaje["Vida"] = personaje["Vida máxima"]
+        personaje["Vida"] += 10
+
         personaje["Ataque"] += 15
+
         personaje["Mana máximo"] += 15
-        personaje["Mana"] = personaje["Mana máximo"]
-        print("UFF, ¡subiste de nivel, un paso más hacia la salida! Creo.")
+        personaje["Mana"] += 15
+
+        print("¡Subiste de nivel!")
+        print("¡Un paso más hacia la salida! Creo.")
+
         print(
-            f"Nivel {personaje['Nivel']} | Vida máx: {personaje['Vida máxima']} | "
-            f"Ataque: {personaje['Ataque']} | Maná máx: {personaje['Mana máximo']}"
+            f"Nivel {personaje['Nivel']} | "
+            f"Vida máx: {personaje['Vida máxima']} | "
+            f"Ataque: {personaje['Ataque']} | "
+            f"Maná máx: {personaje['Mana máximo']}"
         )
 
+
 def atacar_enemigo(personaje, enemigo):
+
     daño = personaje["Ataque"]
 
     enemigo["vida"] -= daño
@@ -213,6 +237,7 @@ def atacar_enemigo(personaje, enemigo):
 
 
 def turno_enemigo(personaje, enemigo):
+
     daño = enemigo["ataque"]
 
     personaje["Vida"] -= daño
@@ -226,7 +251,7 @@ def turno_enemigo(personaje, enemigo):
     print("Tu vida restante es:", personaje["Vida"])
 
 
-
+# Sistema de combate
 def combate(personaje, enemigo):
 
     print()
@@ -252,13 +277,17 @@ def combate(personaje, enemigo):
             opcion = int(input("Selecciona una acción: "))
 
             if opcion == 1:
+
                 atacar_enemigo(personaje, enemigo)
 
             elif opcion == 2:
+
                 mana_anterior = personaje["Mana"]
+
                 usar_habilidad(personaje)
 
                 if personaje["Mana"] < mana_anterior:
+
                     enemigo["vida"] -= personaje["Ataque"] * 2
 
                     if enemigo["vida"] < 0:
@@ -266,20 +295,24 @@ def combate(personaje, enemigo):
 
                     print("¡Tu habilidad causó daño!")
                     print("Vida del enemigo:", enemigo["vida"])
+
                 else:
                     continue
 
             elif opcion == 3:
+
                 pocion_usada = usar_pocion(personaje)
 
                 if not pocion_usada:
                     continue
 
             elif opcion == 4:
+
                 print("Has huido del combate.")
                 return False
 
             else:
+
                 print("Opción inválida.")
                 continue
 
@@ -290,52 +323,61 @@ def combate(personaje, enemigo):
             print("Debes ingresar un número válido.")
 
     if personaje["Vida"] <= 0:
+
         print("Has sido derrotado...")
         return False
 
     elif enemigo["vida"] <= 0:
+
         print()
         print("¡Has derrotado a", enemigo["nombre"], "!")
+
         ganar_experiencia(personaje, enemigo["experiencia"])
+
         print("Experiencia obtenida:", enemigo["experiencia"])
         print("Experiencia total:", personaje["Experiencia"])
+
         return True
 
 
+# Evento de combate en el mapa
 def evento_combate(personaje, tipo_enemigo):
+
     enemigo = crear_enemigo(tipo_enemigo)
 
     if enemigo is not None:
-        combate(personaje, enemigo)
+        return combate(personaje, enemigo)
 
     return False
 
+
+# Menú de aventura
 def menu_partida(personaje):
 
     jugador_mapa = {
-    "fila": 1,
-    "columna": 1
+        "fila": 1,
+        "columna": 1
     }
 
-
     while True:
+
         print()
         print("=" * 40)
         print("          MENÚ DE AVENTURA")
         print("=" * 40)
+
         print("1. Ver atributos")
         print("2. Usar habilidad")
-        print("3. Recuperar vida")
-        print("4. Recuperar maná")
-        print("5. Explorar mapa")
-        print("6. Ver inventario")
-        print("7. Guardar partida")
-        print("8. Salir de la partida")
+        print("3. Explorar mapa")
+        print("4. Ver inventario")
+        print("5. Guardar partida")
+        print("6. Salir de la partida")
 
         try:
             opcion = int(input("Selecciona una opción: "))
 
             if opcion == 1:
+
                 print("\n=== ATRIBUTOS ===")
                 print("Nombre:", personaje["Nombre"])
                 print("Clase:", personaje["Clase"])
@@ -347,53 +389,65 @@ def menu_partida(personaje):
                 print("Habilidad:", personaje["Habilidad"])
 
             elif opcion == 2:
+
                 usar_habilidad(personaje)
 
             elif opcion == 3:
-                recuperar_vida(personaje, 30)
-                print("Has recuperado 30 puntos de vida.")
-                print("Vida actual:", personaje["Vida"])
 
-            elif opcion == 4:
-                recuperar_mana(personaje, 20)
-                print("Has recuperado 20 puntos de maná.")
-                print("Maná actual:", personaje["Mana"])
-
-            elif opcion == 5:
                 print("\nSelecciona un mapa:")
                 print("1. Mapa 1 (5X5)")
                 print("2. Mapa 2 (8X8)")
+
                 try:
                     num_mapa = int(input("Número de mapa: "))
+
                     mapa_actual = obtener_mapa(num_mapa)
+
                     if mapa_actual is not None:
-                        if not (0 <= jugador_mapa["fila"] < len(mapa_actual) and
-                                0 <= jugador_mapa["columna"] < len(mapa_actual[jugador_mapa["fila"]])) or \
-                                mapa_actual[jugador_mapa["fila"]][jugador_mapa["columna"]] == "#":
+
+                        if not (
+                            0 <= jugador_mapa["fila"] < len(mapa_actual)
+                            and 0 <= jugador_mapa["columna"] < len(mapa_actual[jugador_mapa["fila"]])
+                        ) or mapa_actual[jugador_mapa["fila"]][jugador_mapa["columna"]] == "#":
+
                             jugador_mapa["fila"] = 1
                             jugador_mapa["columna"] = 1
-                        explorar(mapa_actual, jugador_mapa, personaje, evento_combate)
-                except ValueError:
-                    print("Debes  ingresar un número válido.")
 
-            elif opcion == 6:
+                        explorar(
+                            mapa_actual,
+                            jugador_mapa,
+                            personaje,
+                            evento_combate
+                        )
+
+                except ValueError:
+                    print("Debes ingresar un número válido.")
+
+            elif opcion == 4:
+
                 mostrar_inventario(personaje)
 
-            elif opcion == 7:
+            elif opcion == 5:
+
                 guardar_partida(personaje)
                 print("¡Partida guardada!")
 
-            elif opcion == 8:
+            elif opcion == 6:
+
                 print("Saliendo de la aventura...")
                 break
 
             else:
+
                 print("Opción inválida.")
 
         except ValueError:
             print("Debes ingresar un número válido.")
 
+
+# Inicio de partida
 def iniciar_partida(personaje):
+
     print("Bienvenido a la aventura,", personaje["Nombre"])
     print("Tu clase es:", personaje["Clase"])
     print()
@@ -401,37 +455,48 @@ def iniciar_partida(personaje):
 
     menu_partida(personaje)
 
-# Menú
+
+# Menú principal
 def menu():
+
     while True:
+
         print("=" * 40)
         print("              LOST KINGDOM")
         print("=" * 40)
+
         print()
         print("1. Nueva partida")
         print("2. Cargar partida")
         print("3. Salir")
         print()
-        
+
         try:
             opcion = int(input("Seleccione una opción: "))
+
             if opcion == 1:
+
                 personaje = crear_personaje()
                 iniciar_partida(personaje)
-                
+
             elif opcion == 2:
+
                 personaje = cargar_partida()
+
                 if personaje is not None:
                     iniciar_partida(personaje)
-                
+
             elif opcion == 3:
+
                 print("Gracias por jugar LOST KINGDOM")
                 break
-            
+
             else:
-                print("Opción inválida")
-            
+
+                print("Opción inválida.")
+
         except ValueError:
             print("Debe ingresar un número válido.")
-    
+
+
 menu()
