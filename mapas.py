@@ -28,6 +28,14 @@ def mover_jugador(mapa, jugador):
         jugador["fila"] = nueva_fila
         jugador["columna"] = nueva_columna
 
+def mostrar_mapa(mapa, jugador):
+    for i in range(len(mapa)):
+        for j in range(len(mapa[i])):
+            if i == jugador["fila"] and j == jugador["columna"]:
+                print("P", end= " ")
+            else:
+                print(mapa[i][j], end=" ")
+        print ()
 
 mapa = [
     ["#", "#", "#", "#", "#"],
@@ -44,19 +52,10 @@ jugador = {
     "columna": 1
 }
 
-#Calcular nueva posición y comprobar la casilla
-
-nueva_fila = jugador["fila"]
-nueva_columna = jugador["columna"] + 1
-
-if mapa[nueva_fila][nueva_columna] == "#":
-    print("¡Oye!, es una pared, no eres un fantasma aún, no puedes avanzar.")
-
-else: 
-    jugador["columna"] = nueva_columna
-
 print("Antes:", jugador)
+mostrar_mapa (mapa, jugador)
 mover_jugador(mapa, jugador)
 print("Después:", jugador)
+mostrar_mapa (mapa, jugador)
 
     
