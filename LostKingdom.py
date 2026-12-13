@@ -121,6 +121,7 @@ def crear_enemigo(tipo):
 
     else:
         print("Tipo de enemigo no válido.")
+        return None
 
     return enemigo
 
@@ -158,7 +159,7 @@ def atacar_enemigo(personaje, enemigo):
 
     enemigo["vida"] -= daño
 
-    if enemigo["vida"] <= daño:
+    if enemigo["vida"] < daño:
         enemigo["vida"] = 0
 
     print()
@@ -172,7 +173,7 @@ def turno_enemigo(personaje, enemigo):
 
     personaje["Vida"] -= daño
 
-    if personaje["Vida"] <= daño:
+    if personaje["Vida"] < daño:
         personaje["Vida"] = 0
 
     print()
@@ -245,6 +246,12 @@ def combate(personaje, enemigo):
         personaje["Experiencia"] += enemigo["experiencia"]
         print("Experiencia obtenida:", enemigo["experiencia"])
         print("Experiencia total:", personaje["Experiencia"])
+
+def evento_combate(personaje, tipo_enemigo):
+    enemigo = crear_enemigo(tipo_enemigo)
+
+    if enemigo is not None:
+        combate(personaje, enemigo)
 
 def menu_partida(personaje):
 
