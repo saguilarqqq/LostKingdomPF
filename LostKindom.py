@@ -22,6 +22,8 @@ def crear_personaje():
                 print("Has seleccionado guerrero")
 
                 nombre_clase = "Guerrero"
+                habilidad = "Golpe poderoso"
+                coste_habilidad = 10
                 vida = 150
                 ataque = 25 
                 mana = 30
@@ -30,8 +32,9 @@ def crear_personaje():
 
             elif clase == 2:
                 print("Has seleccionado Mago")
-
                 nombre_clase = "Mago"
+                habilidad = "Bola de fuego"
+                coste_habilidad = 25
                 vida = 90 
                 ataque = 15
                 mana = 100
@@ -42,6 +45,8 @@ def crear_personaje():
                 print("Has seleccionado Arquero")
 
                 nombre_clase = "Arquero"
+                habilidad = "Flecha precisa"
+                coste_habilidad = 15
                 vida = 110
                 ataque = 20
                 mana = 60
@@ -59,26 +64,67 @@ def crear_personaje():
         "Nombre": nombre,
         "Clase": nombre_clase,
         "Vida": vida,
+        "Vida máxima": vida,
         "Ataque": ataque,
-        "Mana": mana
+        "Mana": mana,
+        "Mana máximo": mana,
+        "Nivel": 1,
+        "Experiencia": 0,
+        "Habilidad": habilidad,
+        "coste_habilidad": coste_habilidad,
+        "Inventario": []
     }
 
     print()
     print("===ATRIBUTOS DEL PERSONAJE===")
     print("Nombre:", personaje["Nombre"])
     print("Clase:", personaje["Clase"])
+    print("Habilidad:", personaje["Habilidad"])
     print("Vida:", personaje["Vida"])
     print("Ataque:", personaje["Ataque"])
     print("Mana:", personaje["Mana"])
+    print("Nivel:", personaje["Nivel"])
+    print("Inventario:", personaje["Inventario"])
 
     return personaje
 
+def usar_habilidad(personaje):
+    
+    habilidad = personaje["Habilidad"]
+    mana = personaje["Mana"]
+    coste = personaje["coste_habilidad"]
+
+    print("Usando", habilidad)
+
+    if mana >= coste:
+        personaje["Mana"] -= coste
+        print("Habilidad usada correctamente!")
+        print("Mana restante:", personaje["Mana"])
+    
+    else:
+        print("Mana insuficiente!")
+
+def recuperar_vida(personaje, cantidad):
+    personaje["Vida"] += cantidad
+
+    if personaje["Vida"] > personaje["Vida máxima"]:
+        personaje["Vida"] = personaje["Vida máxima"]
+
+def recuperar_mana(personaje, cantidad):
+    personaje["Mana"] += cantidad
+
+    if personaje["Mana"] > personaje["Mana máximo"]:
+        personaje["Mana"] = personaje["Mana máximo"]
+
+def menu_partida(personaje):
 
 def iniciar_partida(personaje):
     print("Bienvenido a la aventura,", personaje["Nombre"])
     print("Tu clase es:", personaje["Clase"])
     print()
     print("Tu aventura está por comenzar")
+
+    usar_habilidad(personaje)
 
 # Menú
 def menu():
