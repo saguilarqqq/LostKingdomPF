@@ -1,6 +1,6 @@
 # Lost kingdom
 #importar mapas
-from mapas import mapa, explorar
+from mapas import obtener_mapa, explorar
 
 # Creación de personaje
 def crear_personaje():
@@ -168,7 +168,21 @@ def menu_partida(personaje):
                 print("Maná actual:", personaje["Mana"])
 
             elif opcion == 5:
-                explorar(mapa, jugador_mapa)
+                print("\nSelecciona un mapa:")
+                print("1. Mapa 1 (5X5)")
+                print("2. Mapa 2 (8X8)")
+                try:
+                    num_mapa = int(input("Número de mapa: "))
+                    mapa_actual = obtener_mapa(num_mapa)
+                    if mapa_actual is not None:
+                        if not (0 <= jugador_mapa["fila"] < len(mapa_actual) and
+                                0 <= jugador_mapa["columna"] < len(mapa_actual[jugador_mapa["fila"]])) or \
+                                mapa_actual[jugador_mapa["fila"]][jugador_mapa["columna"]] == "#":
+                            jugador_mapa["fila"] = 1
+                            jugador_mapa["columna"] = 1
+                        explorar(mapa_actual, jugador_mapa)
+                except ValueError:
+                    print("Debes  ingresar un número válido.")
 
             elif opcion == 6:
                 print("Saliendo de la aventura...")

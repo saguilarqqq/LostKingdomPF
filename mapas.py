@@ -75,15 +75,5 @@ mapa_2 = [
     ["#", "#", "#", "#", "#", "#", "#", "#"]
 ]
 
-#Posición del jugador
-jugador = {
-    "fila": 1,
-    "columna": 1
-}
-mapa_actual = obtener_mapa(2)
-if mapa_actual is None:
-     print("No se pudo cargar el mapa")
-explorar(mapa_actual, jugador)
-
 
     
