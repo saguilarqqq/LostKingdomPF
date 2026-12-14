@@ -291,8 +291,9 @@ def combate(personaje, enemigo):
         print()
         print("1. Ataque normal")
         print("2. Usar habilidad")
-        print("3. Usar poción")
-        print("4. Huir")
+        print("3. Usar poción de vida")
+        print("4. Usar poción de maná")
+        print("5. Huir")
 
         try:
             opcion = int(input("Selecciona una acción: "))
@@ -328,6 +329,13 @@ def combate(personaje, enemigo):
                     continue
 
             elif opcion == 4:
+
+                pocion_usada = usar_pocion_mana(personaje)
+
+                if not pocion_usada:
+                    continue
+
+            elif opcion == 5:
 
                 confirmar = input("¿Estás seguro de que quieres huir? (s/n): ").lower()
 

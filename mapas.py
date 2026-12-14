@@ -7,6 +7,8 @@ def mover_jugador(mapa, jugador, movimiento, personaje=None, evento_combate=None
     nueva_fila = jugador["fila"]
     nueva_columna = jugador["columna"]
 
+    movimiento = movimiento.lower().strip()
+
     if movimiento == "w":
         nueva_fila -= 1
     elif movimiento == "s":
@@ -27,6 +29,7 @@ def mover_jugador(mapa, jugador, movimiento, personaje=None, evento_combate=None
 
     casilla = mapa[nueva_fila][nueva_columna]
 
+    # Evitar atravesar paredes
     if casilla == "#":
         print("¡Hay una pared! No puedes avanzar.")
         return
@@ -35,8 +38,9 @@ def mover_jugador(mapa, jugador, movimiento, personaje=None, evento_combate=None
     jugador["fila"] = nueva_fila
     jugador["columna"] = nueva_columna
 
-    # Encontrar tesoro
+    # Encontrar tesoros
     if casilla == "T":
+
         tesoro = "Poción de vida"
         print(f"¡Encontraste un tesoro! Obtuviste: {tesoro}")
 
@@ -45,6 +49,15 @@ def mover_jugador(mapa, jugador, movimiento, personaje=None, evento_combate=None
 
         mapa[nueva_fila][nueva_columna] = "."
 
+    elif casilla == "M":
+
+        tesoro = "Poción de maná"
+        print(f"¡Encontraste un tesoro! Obtuviste: {tesoro}")
+
+        if personaje is not None:
+            agregar_item(personaje, tesoro)
+
+        mapa[nueva_fila][nueva_columna] = "."
     # Encontrar enemigos
     enemigos_mapa = {
         "G": 1,
@@ -53,9 +66,11 @@ def mover_jugador(mapa, jugador, movimiento, personaje=None, evento_combate=None
     }
 
     if casilla in enemigos_mapa:
+
         print("¡CUIDADO! ¡Un enemigo apareció!")
 
         if evento_combate is not None:
+
             victoria = evento_combate(
                 personaje,
                 enemigos_mapa[casilla]
@@ -69,13 +84,14 @@ def mover_jugador(mapa, jugador, movimiento, personaje=None, evento_combate=None
 def mostrar_mapa(mapa, jugador, personaje=None):
 
     emojis = {
-        "#": "🧱",
-        ".": "🟩",
-        "T": "💎",
-        "G": "👺",
-        "S": "💀",
-        "L": "🐺"
-    }
+    "#": "🧱",
+    ".": "🟩",
+    "T": "💎",
+    "M": "🔮",
+    "G": "👺",  
+    "S": "💀",
+    "L": "🐺"
+}
 
     # Emoji del jugador según su clase
     jugador_emoji = "🧙"
@@ -108,11 +124,16 @@ def explorar(mapa, jugador, personaje=None, evento_combate=None):
 
     while True:
 
+        # Comprobar si el personaje sigue vivo
+        if personaje is not None and personaje["Vida"] <= 0:
+            print("No puedes continuar explorando.")
+            break
+
         mostrar_mapa(mapa, jugador, personaje)
 
         movimiento = input(
             "Mover (W/A/S/D) o Q para salir: "
-        ).lower()
+        ).lower().strip()
 
         if movimiento == "q":
             print("Saliste de la partida, vuelve pronto.")
@@ -125,11 +146,6 @@ def explorar(mapa, jugador, personaje=None, evento_combate=None):
             personaje,
             evento_combate
         )
-
-        # Detener exploración si el jugador muere
-        if personaje is not None and personaje["Vida"] <= 0:
-            print("No puedes continuar explorando.")
-            break
 
 
 def obtener_mapa(numero):
@@ -147,18 +163,17 @@ mapa_1 = [
     ["#", "#", "#", "#", "#"],
     ["#", ".", "G", ".", "#"],
     ["#", ".", "#", ".", "#"],
-    ["#", ".", ".", "T", "#"],
+    ["#", "M", ".", "T", "#"],
     ["#", "#", "#", "#", "#"]
 ]
 
-
 mapa_2 = [
     ["#", "#", "#", "#", "#", "#", "#", "#"],
-    ["#", "G", ".", ".", "S", "#", "#", "#"],
+    ["#", ".", "G", ".", "S", "#", "#", "#"],
     ["#", "#", ".", "#", ".", ".", "#", "#"],
     ["#", "#", "L", "#", "#", "#", ".", "#"],
     ["#", "#", ".", ".", ".", "#", ".", "#"],
     ["#", "#", "#", "#", ".", ".", ".", "#"],
-    ["#", "T", ".", ".", "S", "#", "#", "#"],
+    ["#", "T", ".", "M", "S", "#", "#", "#"],
     ["#", "#", "#", "#", "#", "#", "#", "#"]
 ]

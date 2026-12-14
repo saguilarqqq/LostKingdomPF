@@ -1,14 +1,18 @@
 {
-    "Nombre": "ola",
+    "Nombre": "kesito",
     "Clase": "Guerrero",
-    "Vida": 130,
-    "Vida máxima": 150,
-    "Ataque": 25,
-    "Mana": 20,
-    "Mana máximo": 30,
-    "Nivel": 1,
-    "Experiencia": 25,
+    "Vida": 25,
+    "Vida máxima": 190,
+    "Ataque": 85,
+    "Mana": 70,
+    "Mana máximo": 90,
+    "Nivel": 5,
+    "Experiencia": 65,
     "Habilidad": "Golpe poderoso",
     "coste_habilidad": 10,
-    "Inventario": []
+    "Inventario": [
+        "Poción de vida",
+        "Poción de maná",
+        "Poción de vida"
+    ]
 }
